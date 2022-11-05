@@ -1,0 +1,30 @@
+<div id="container">
+	[{{ getCurrProgress() }}]
+	<b>{{ getCurrRecTrans() }}</b>
+	<form>
+	  <p class="package">
+		tłumaczenie:
+		<input id="cont-tlumaczenie" type="text"/>
+		<span id="cont-tlumaczenie-corr"></span>
+	  </p>
+	  <div class="package">
+		czas. posiłkowy:
+		<!-- <input id="cont-czas-pos" type="text"/> -->
+		<div>
+		</div>
+		  <input type="checkbox" id="cont-czas-pos-a" name="a" >&nbsp;<i for="a">avere</i>
+		<div>
+		  <input type="checkbox" id="cont-czas-pos-e" name="e" >&nbsp;<i for="e">essere</i>
+		</div>
+		<span id="cont-czas-pos-corr"></span>
+	  </div>
+	  <p class="package">
+		participio passato:
+		<input id="cont-par-pas" type="text"/>
+		<span id="cont-par-pas-corr"></span>
+	  </p>
+	</form>
+	<button (click)="checkAns()">Sprawdź</button>
+	<button (click)="nextRecord()">Dalej</button>
+  
+  </div>

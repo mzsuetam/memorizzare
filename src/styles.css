@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+	width: auto !important;
+	overflow-x: hidden !important
+}
+
+* {
+	padding: 0;
+	margin: 0;
+
+
+	font-family: monospace;
+	font-size: x-large;
+
+	overflow-x: hidden;
+}
+
+
+#container {
+	width: 350px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+
+	background-color: #395C6B;
+	color: white;
+	text-align: center;
+	line-height: 150%;
+}
+
+#container b {
+	font-size: xx-large;
+	margin: 20px 0;
+	min-height: 60px;
+	display: block;
+	color: #80A4ED;
+}
+
+.package{
+	margin-bottom: 10px;
+}
+
+#container p input{
+	width: 90%;
+}
+
+.package span {
+	font-size: medium;
+	height: 25px;
+	display: block;
+}
+
+#container button {
+	padding: 5px 10px;
+	margin: 10px;
+	background-color: #BCD3F2;
+	border: 0;
+	cursor: pointer;
+}
