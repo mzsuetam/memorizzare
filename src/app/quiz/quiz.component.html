@@ -1,0 +1,49 @@
+<div id="quiz_container">
+	<ng-container *ngIf="quiz_state  == -1">
+		<p>Ilość słów: {{words_in_quiz}}</p>
+		<p>
+			<input id="words_in_quiz" type="range" min="1" max="{{data_table.length}}" step="1" #ranger (input)="setWords(ranger.value)">
+		</p>
+		<button (click)="startQuiz(words_in_quiz)">Start quiz</button>
+	</ng-container>
+	<ng-container *ngIf="quiz_state  == 0">
+		<div id="word_label">
+			[{{ getCurrProgress() }}]
+			<b>{{ getCurrRecTrans() }}</b>
+		</div>
+		<!-- @TODO: edytowalne pola formularza -->
+		<form>
+			<div *ngFor="let dt of data_types.slice(1); let i = index" class="package">
+				{{data_headings[i+1]}}<br>
+				<ng-container *ngIf="dt=='text'">
+					<input id="input-{{i+1}}" class="quiz_text_input" type="text"/>
+					<span id="input-{{i+1}}-corr"></span>
+				</ng-container>
+				<ng-container  *ngIf="dt=='choice'">
+					<div *ngFor="let opt of data_choice_options[i+1]; let ii=index">
+						<input type="checkbox" id="input-{{i+1}}-{{ii}}" name="{{ii}}" >&nbsp;<i [attr.for]="ii">{{opt}}</i>
+					</div>
+					<span id="input-{{i+1}}-corr"></span>
+				</ng-container>
+			</div>
+		</form>
+		<button (click)="checkAns()">Sprawdź</button>
+		<button (click)="nextRecord()">Dalej</button>
+	</ng-container>
+	<ng-container *ngIf="quiz_state == 1">
+		<div class="package">
+			<p>
+				Podsumowanie:
+			</p>
+			<h2>
+				<p>
+					Całych dobrze: {{data_summary[0]+'/'+data_table.length}}
+				</p>
+			</h2>
+			<p *ngFor="let sum of data_summary.slice(1); let i = index">
+				"{{data_headings[i+1]}}" dobrze: {{data_summary[i+1]+'/'+data_table.length}}
+			</p>
+		</div>
+		<button (click)="quitEE.emit()">Wróć do menu</button>
+	</ng-container>
+</div>

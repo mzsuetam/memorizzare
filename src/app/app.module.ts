@@ -3,12 +3,12 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
-import { CzasownikiComponent } from './czasowniki/czasowniki.component';
+import { QuizComponent } from './quiz/quiz.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    CzasownikiComponent
+    QuizComponent
   ],
   imports: [
     BrowserModule,

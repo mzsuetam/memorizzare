@@ -1,0 +1,43 @@
+#quiz_container {
+	width: 90%;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+#words_in_quiz{
+	margin: 10px 0 20px 0;
+	width: 50%;
+}
+
+#word_label{
+	margin: 30px 0;
+}
+
+.package{
+	margin-bottom: 10px;
+}
+
+.quiz_text_input{
+	width: 90%;
+	color: black;
+	font-size: inherit;
+}
+
+.package span {
+	height: 35px;
+	display: block;
+}
+
+#quiz_container button{
+	padding: 5px;
+	color: black;
+	font-weight: bold;
+	margin: 20px 10px 0 10px;
+	font-size: inherit;
+}
+
+#quiz_container h2{
+	margin: 20px 0;
+}
