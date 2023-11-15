@@ -8,11 +8,11 @@
 	</ng-container>
 	<ng-container *ngIf="quiz_state  == 0">
 		<div id="word_label">
-			[{{ getCurrProgress() }}]
+            {{ data_headings[0] }} [{{getCurrProgress() }}]:<br>
 			<b>{{ getCurrRecTrans() }}</b>
 		</div>
 		<!-- @TODO: edytowalne pola formularza -->
-		<form>
+		<form onkeypress="return event.keyCode != 13;">
 			<div *ngFor="let dt of data_types.slice(1); let i = index" class="package">
 				{{data_headings[i+1]}}<br>
 				<ng-container *ngIf="dt=='text'">

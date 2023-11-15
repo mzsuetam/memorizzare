@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { Language } from '../app.component';
+import { Category } from '../app.component';
 
 @Component({
   selector: 'app-quiz',
@@ -9,7 +9,7 @@ import { Language } from '../app.component';
 })
 export class QuizComponent implements OnInit {
 
-  @Input() selected_lang = Language.NONE
+  @Input() selected_cat = Category.NONE
   @Input() selected_topic = -1
 
   @Output() quitEE: EventEmitter<boolean> = new EventEmitter();
@@ -31,12 +31,14 @@ export class QuizComponent implements OnInit {
 
   data_table : any[] = []
   data_table_n = 0
+
   
   constructor(private http: HttpClient) {  
   }
 
   async ngOnInit(){
-    let csv = this.selectCSV(this.selected_lang, this.selected_topic)
+    
+    let csv = this.selectCSV(this.selected_cat, this.selected_topic)
     if ( csv === '' ){
       alert("Error!")
       this.quitEE.emit()
@@ -44,10 +46,10 @@ export class QuizComponent implements OnInit {
     this.loadDataFromCSV(csv)
     await new Promise(f => setTimeout(f, 100));
     if ( this.data_table_n < 2 ){
-      alert("Error!")
-      this.quitEE.emit()
+        alert("Error!")
+        this.quitEE.emit()
     }
-    this.words_in_quiz = 25
+    this.words_in_quiz = this.data_table_n < 25 ? this.data_table_n : 25
   }
 
   startQuiz(n: number){
@@ -55,21 +57,34 @@ export class QuizComponent implements OnInit {
     this.data_table_n = this.data_table.length
     this.curr_rec = 0;
     this.quiz_state = 0;
-  }
+}
 
-  selectCSV(lang: Language, topic: number): string{
-    console.log(lang, topic)
-    if ( lang === Language.ITALIAN ){
-      if ( topic === 0 ){
-        return 'assets/it.czasowniki.csv'
-      }
+selectCSV(cat: Category, topic: number): string{
+    
+    let category_map = new Map<Category, Map<number, string>>();
+    let italian_topics_map = new Map<number, string>();
+    let german_topics_map = new Map<number, string>();
+    let tourism_topics_map = new Map<number, string>();
+
+    italian_topics_map.set(0, 'assets/it.czasowniki.csv')
+    
+    category_map.set(Category.ITALIAN, italian_topics_map);
+
+    german_topics_map.set(0, 'assets/de.100czasownikow.csv')
+
+    category_map.set(Category.GERMAN, german_topics_map);
+
+    tourism_topics_map.set(0, 'assets/tur.capitals.csv')
+
+    category_map.set(Category.TOURISM, tourism_topics_map);
+
+    if ( cat === Category.NONE ){
+        return ''
     }
-    else if ( lang === Language.GERMAN ){
-      if ( topic === 0 ){
-        return 'assets/de.100czasownikow.csv'
-      }
-    }
-    return ''
+
+    return category_map.get(cat)!.get(topic)!
+
+    
   }
 
   loadDataFromCSV(path: string){
@@ -80,9 +95,12 @@ export class QuizComponent implements OnInit {
             let csvToRowArray = data.split("\n");
             let typeElements : string[] = csvToRowArray[0].split(';')
             for ( let t of typeElements ){
-              if ( t.match("^word$") ){
-                this.data_types.push(t)
-                this.data_headings.push(t)
+              if ( t.startsWith("word") ){
+                if ( t === "word" ){
+                    t = "word:Word"
+                }
+                this.data_types.push(t.split(':')[0])
+                this.data_headings.push(t.split(':')[1])
                 this.data_choice_options.push([])
                 this.data_summary.push(0)
               }
@@ -102,6 +120,9 @@ export class QuizComponent implements OnInit {
             }
             for (let index = 1; index < csvToRowArray.length; index++) {
               let row : string = csvToRowArray[index]
+              if ( row === "" ){
+                continue
+              }
               let elements : string[] = row.split(';')
               
               let question = new Map()
@@ -174,7 +195,7 @@ export class QuizComponent implements OnInit {
         let ans_got = (document.getElementById("input-"+i) as HTMLInputElement)!.value;
         let ans_expected = this.data_table[this.curr_rec].get(i);
 
-        let ans_corr = ( ans_got === ans_expected ) as boolean 
+        let ans_corr = ( ans_got.toLowerCase() === ans_expected.toLowerCase() ) as boolean 
         
         let elem = document.getElementById("input-"+i+"-corr") as HTMLInputElement
         elem!.innerHTML = ans_expected;

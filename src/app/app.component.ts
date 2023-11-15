@@ -6,22 +6,22 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  selected_lang : Language = Language.NONE;
+  selected_cat : Category = Category.NONE;
   selected_topic : number = -1;
 
   public button_box_show : number = -1
 
-  public buttonBoxShowFlip(lang: number){
-    if ( this.button_box_show === lang ){
+  public buttonBoxShowFlip(cat: number){
+    if ( this.button_box_show === cat ){
       this.button_box_show = -1
     }
     else{
-      this.button_box_show = lang
+      this.button_box_show = cat
     }
   }
 
-  public openPanel(lang: number, topic: number){
-    this.selected_lang = lang;
+  public openPanel(cat: number, topic: number){
+    this.selected_cat = cat;
     this.selected_topic = topic;
   }
 
@@ -31,8 +31,9 @@ export class AppComponent {
 
 }
 
-export enum Language{
+export enum Category{
   NONE,
   ITALIAN,
-  GERMAN
+  GERMAN,
+  TOURISM,
 }
