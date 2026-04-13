@@ -25,6 +25,13 @@
 					</div>
 					<span id="input-{{i+1}}-corr"></span>
 				</ng-container>
+				<ng-container *ngIf="dt=='abc'">
+					<div *ngFor="let opt of (data_table[curr_rec]?.abcOptions?.[i+1] ?? []) ; let ii=index">
+						<input type="radio" id="input-{{i+1}}-{{ii}}" name="input-{{i+1}}" />
+						<label [attr.for]="'input-' + (i+1) + '-' + ii">{{opt}}</label>
+					</div>
+					<span id="input-{{i+1}}-corr" style="margin-top: 20px;"></span>
+				</ng-container>
 			</div>
 		</form>
 		<button (click)="checkAns()">Sprawdź</button>

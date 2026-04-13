@@ -36,4 +36,5 @@ export enum Category{
   ITALIAN,
   GERMAN,
   TOURISM,
+  GEOGRAPHY,
 }
